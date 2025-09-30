@@ -1,0 +1,6 @@
+pytest
+requests
+faker
+confluent-kafka
+allure-pytest
+prometheus_client

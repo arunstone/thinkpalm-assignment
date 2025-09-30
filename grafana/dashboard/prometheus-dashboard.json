@@ -1,0 +1,36 @@
+{
+  "annotations": { "list": [] },
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP requests total (by method & endpoint)",
+      "type": "graph",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by(method, endpoint)(rate(http_requests_total[1m]))",
+          "format": "time_series",
+          "instant": false
+        }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 }
+    },
+    {
+      "id": 2,
+      "title": "Kafka events total (per topic)",
+      "type": "graph",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by(topic)(rate(kafka_events_total[1m]))",
+          "format": "time_series",
+          "instant": false
+        }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 }
+    }
+  ],
+  "title": "THINKPALM - TEST METRICS",
+  "schemaVersion": 16,
+  "version": 1
+}
