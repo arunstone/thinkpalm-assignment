@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15.6
+    container_name: postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - postgres_init:/docker-entrypoint-initdb.d
+      - postgres_logs:/var/lib/postgresql/logs
+
+  httpbin:
+    image: kennethreitz/httpbin
+    container_name: httpbin_container
+    restart: always
+    ports:
+      - "8080:80"
+
+  tests:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: tests_container
+    depends_on:
+      - postgres
+      - httpbin
+    environment:
+      HTTPBIN_HOST: httpbin_container
+      HTTPBIN_PORT: 80
+    restart: "no"
+    volumes:
+      # Host-mounted folders for reports & screenshots
+      - ../tests/reports:/app/tests/reports
+      - ../tests/screenshots:/app/tests/screenshots
+
+volumes:
+  postgres_data:
+  postgres_init:
+  postgres_logs:

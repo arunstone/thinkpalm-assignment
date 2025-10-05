@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+
+# Node/React
+node_modules/
+build/
+dist/
+
+# Django
+*.sqlite3
+*.log
+media/
+staticfiles/
+
+# Docker
+docker/volumes/
+docker/images/
+docker/containers/
+
+# Test artifacts
+tests/reports/
+tests/screenshots/
+
+# Env
+.env
